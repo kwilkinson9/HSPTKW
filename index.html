@@ -613,14 +613,14 @@ function vHome(){
 }
 
 /* ================= STUDY ================= */
-function startStudy(cards, title){
+function startStudy(cards, title, deckId, showAll){
   let q = cards.slice();
-  if (opts.hideKnown) {
+  if (opts.hideKnown && !showAll) {
     const unknown = q.filter(c => prog[c.id] !== 'known');
     if (unknown.length) q = unknown;
   }
   if (opts.shuffle) q = shuffle(q);
-  go('study', {title, queue:q, i:0, flipped:false, marks:{}});
+  go('study', {title, queue:q, i:0, flipped:false, marks:{}, deckId});
 }
 function vStudy(){
   const c = st.queue[st.i], n = st.queue.length;
@@ -639,7 +639,7 @@ function flip(){
   st.flipped = !st.flipped; el.classList.toggle('flip', st.flipped);
 }
 function advance(){
-  if (st.i >= st.queue.length - 1) { go('studyDone', {title:st.title, queue:st.queue, marks:st.marks}); return; }
+  if (st.i >= st.queue.length - 1) { go('studyDone', {title:st.title, queue:st.queue, marks:st.marks, deckId:st.deckId}); return; }
   st.i++; st.flipped = false; render();
 }
 function vStudyDone(){
@@ -651,6 +651,7 @@ function vStudyDone(){
   h += '</div><div class="row">';
   if (missed.length) h += '<button class="btn primary" data-act="restudy">Study the ' + missed.length + ' I missed</button>';
   h += '<button class="btn" data-act="home">Home</button></div>';
+  if (st.deckId) h += '<div class="row"><button class="btn" data-act="startover">Start over (all cards)</button><button class="btn" data-act="resetdeck">Reset deck progress</button></div>';
   app.innerHTML = h;
   st.missed = missed;
 }
@@ -705,7 +706,9 @@ app.addEventListener('click', e => {
   const a = t.dataset.act, id = t.dataset.id;
   switch (a) {
     case 'home': go('home'); break;
-    case 'study': startStudy(DECKMAP[id].cards, DECKMAP[id].title); break;
+    case 'study': startStudy(DECKMAP[id].cards, DECKMAP[id].title, id); break;
+    case 'startover': startStudy(DECKMAP[st.deckId].cards, st.title, st.deckId, true); break;
+    case 'resetdeck': { const d = DECKMAP[st.deckId]; d.cards.forEach(c => delete prog[c.id]); save(KEY, prog); startStudy(d.cards, d.title, d.id, true); break; }
     case 'quiz': startQuiz(DECKMAP[id].cards, DECKMAP[id].title + ' quiz'); break;
     case 'mixed': startQuiz(ALL, 'Mixed quiz'); break;
     case 'review': startStudy(ALL.filter(c => prog[c.id]==='learning'), 'Still learning'); break;
