@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HSPT Study Cards</title>
+<meta name="theme-color" content="#2f5fd0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HSPT Cards">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f5fd0'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6fb; --panel:#ffffff; --text:#1b2333; --muted:#5c6679; --line:#dfe4ee;
+  --accent:#2f5fd0; --accent-ink:#ffffff; --good:#1f9254; --good-bg:#e3f6ec;
+  --bad:#c0392b; --bad-bg:#fbe7e4; --warn:#e0a21b;
+  --shadow:0 2px 10px rgba(20,30,60,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10141d; --panel:#192030; --text:#e8ecf5; --muted:#9aa5bb; --line:#2a3447;
+    --accent:#6b93f2; --accent-ink:#0d1220; --good:#4cc98a; --good-bg:#14352a;
+    --bad:#f08073; --bad-bg:#3a1f1c; --warn:#f0be4d;
+    --shadow:0 2px 10px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:26px;margin:8px 0 2px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+.sub{color:var(--muted);margin:0 0 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;font-weight:600;min-height:46px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.btn.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.btn.small{padding:8px 12px;min-height:38px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.card:focus-visible,.opt:focus-visible,.link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.link{background:none;border:0;color:var(--accent);font-weight:600;padding:8px 4px}
+.row{display:flex;gap:10px;margin:12px 0}
+.row>*{flex:1}
+.stats{display:flex;gap:10px;margin:10px 0 14px}
+.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.tile h3{margin:0 0 2px;font-size:17px}
+.tile p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.meter{height:7px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:6px 0 12px}
+.meter i{display:block;height:100%}
+.meter .k{background:var(--good)}
+.meter .l{background:var(--warn)}
+.count{font-size:12px;color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+summary{font-weight:600;cursor:pointer}
+details ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+details li{margin:4px 0}
+.settings{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 4px;font-size:15px}
+.settings label{display:flex;gap:8px;align-items:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.bar .t{font-weight:700;text-align:center;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .n{color:var(--muted);font-size:14px;min-width:56px;text-align:right}
+.pbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.pbar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.card{perspective:1200px;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent;user-select:none}
+.card .inner{display:grid;transform-style:preserve-3d;transition:transform .45s}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:260px;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);border-color:var(--accent)}
+.tag{position:absolute;top:12px;left:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.face{position:relative}
+.txt{font-size:22px;font-weight:600;line-height:1.35;word-break:break-word}
+.face.back .txt{color:var(--accent)}
+.note{margin-top:12px;color:var(--muted);font-size:15px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+.qtag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.qbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.qbox .txt{font-size:20px;text-align:left}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:13px 14px;font-size:17px;min-height:48px}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default;color:inherit}
+.feedback{border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+.feedback.ok{background:var(--good-bg);color:var(--good)}
+.feedback.no{background:var(--bad-bg);color:var(--bad)}
+.score{font-size:54px;font-weight:800;text-align:center;margin:10px 0 0}
+.center{text-align:center}
+.miss{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}
+.miss b{color:var(--good)}
+.fine{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}
+@media (prefers-reduced-motion:reduce){.card .inner,.pbar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* ================= CARD DATA =================
+   Each card: [question, answer, optional note, optional list of wrong choices]
+   All content below is original practice material written for study. */
+
+const syn = a => a.map(([w,m]) => ["Synonym: " + w, m]);
+const ant = a => a.map(([w,m]) => ["Opposite of: " + w, m]);
+
+const DECKS = [
+
+/* ---------- VERBAL ---------- */
+{id:'v-syn', section:'Verbal', title:'Synonyms', desc:'Words that mean the same thing', cards: syn([
+  ["abundant","plentiful"],["reluctant","unwilling"],["cautious","careful to avoid danger"],
+  ["diligent","hardworking"],["frugal","thrifty"],["hostile","unfriendly"],["humble","modest"],
+  ["obscure","hard to see or understand"],["vague","not clearly stated"],["ambiguous","open to more than one meaning"],
+  ["benevolent","kind and generous"],["candid","honest and direct"],["concise","brief but complete"],
+  ["deceive","mislead"],["eloquent","well-spoken"],["feeble","weak"],["gullible","easily fooled"],
+  ["hinder","get in the way of"],["impartial","fair, not taking sides"],["jubilant","joyful"],
+  ["lenient","not strict"],["meticulous","extremely careful about details"],["novice","beginner"],
+  ["obsolete","out of date"],["prudent","wise and sensible"],["ravenous","extremely hungry"],
+  ["sluggish","slow-moving"],["tranquil","calm and peaceful"],["vital","absolutely necessary"],
+  ["zealous","passionate"],["scarce","rare"],["mundane","ordinary"],["pensive","deep in thought"],
+  ["lucid","clear"],["conceal","hide"],["diminish","make smaller"]
+])},
+
+{id:'v-ant', section:'Verbal', title:'Antonyms', desc:'Words with opposite meanings', cards: ant([
+  ["ancient","modern"],["expand","shrink"],["ascend","go down"],["victory","defeat"],
+  ["optimistic","pessimistic"],["generous","stingy"],["brave","cowardly"],["accept","reject"],
+  ["temporary","permanent"],["rough","smooth"],["transparent","opaque (not see-through)"],
+  ["bold","timid"],["arrogant","humble"],["fragile","sturdy"],["lenient","strict"],
+  ["reveal","conceal"],["mandatory","optional"],["praise","criticize"],["strengthen","weaken"],
+  ["guilty","innocent"],["scarce","plentiful"],["vague","specific"]
+])},
+
+{id:'v-ana', section:'Verbal', title:'Analogies', desc:'Find the same relationship (A : B :: C : ?)', cards:[
+  ["Puppy : Dog :: Kitten : ?","Cat","Young animal to adult"],
+  ["Pen : Writer :: Brush : ?","Painter","Tool to the person who uses it"],
+  ["Finger : Hand :: Toe : ?","Foot","Part to whole"],
+  ["Thermometer : Temperature :: Ruler : ?","Length","Tool to what it measures"],
+  ["Drought : Water :: Famine : ?","Food","A shortage of something"],
+  ["Ring : Finger :: Watch : ?","Wrist","Item to where it is worn"],
+  ["Chef : Kitchen :: Teacher : ?","Classroom","Worker to workplace"],
+  ["Hot : Cold :: Tall : ?","Short","Opposites"],
+  ["Big : Large :: Small : ?","Tiny","Synonyms"],
+  ["Bird : Nest :: Bee : ?","Hive","Animal to its home"],
+  ["Author : Book :: Composer : ?","Song","Creator to creation"],
+  ["Egg : Bird :: Seed : ?","Plant","Beginning to what it becomes"],
+  ["Whisper : Shout :: Walk : ?","Run","Mild to intense (degree)"],
+  ["Library : Books :: Aquarium : ?","Fish","Place to what it holds"],
+  ["Knife : Cut :: Pencil : ?","Write","Tool to its job"],
+  ["Scene : Play :: Chapter : ?","Book","Part to whole"],
+  ["Coward : Brave :: Miser : ?","Generous","Person who lacks a trait"]
+]},
+
+{id:'v-log', section:'Verbal', title:'Logic & Odd One Out', desc:'Reasoning, ordering, and classifying', cards:[
+  ["Sam is taller than Lee. Lee is taller than Max. Who is the shortest?","Max","Sam > Lee > Max",["Sam","Lee"]],
+  ["Tia is older than Eli. Eli is older than Raj. Raj is older than Uma. Who is the oldest?","Tia","",["Eli","Raj","Uma"]],
+  ["Anna is taller than Jo. Cal is shorter than Jo. Who is the tallest?","Anna","Anna > Jo > Cal",["Jo","Cal"]],
+  ["Mia is older than Ben. Ben is older than Zoe. Is it true that Mia is older than Zoe?","True","The order carries through",["False","Can't tell"]],
+  ["A is north of B. B is north of C. Which is farthest south?","C","",["A","B"]],
+  ["All roses are flowers. All flowers need water. Which MUST be true?","All roses need water.","Chain the two statements",["All flowers are roses.","Some roses do not need water."]],
+  ["All cats are animals. Felix is a cat. So Felix is…","An animal","",["A dog","A plant"]],
+  ["Some blips are green. Zog is a blip. Must Zog be green?","No — only SOME blips are green","'Some' does not mean 'all'",["Yes, Zog must be green","Only if Zog is big"]],
+  ["Which does NOT belong: apple, banana, carrot, grape?","carrot","Carrot is a vegetable; the rest are fruits",["apple","banana","grape"]],
+  ["Which does NOT belong: square, triangle, cube, circle?","cube","A cube is 3-D; the others are flat shapes",["square","triangle","circle"]],
+  ["Which does NOT belong: Boston, Peabody, Massachusetts, Salem?","Massachusetts","A state versus three cities",["Boston","Peabody","Salem"]],
+  ["Which does NOT belong: sprint, jog, run, sleep?","sleep","The others are ways of moving fast",["sprint","jog","run"]],
+  ["Which does NOT belong: whisper, murmur, shout, mumble?","shout","Shout is loud; the others are quiet",["whisper","murmur","mumble"]],
+  ["Which does NOT belong: oak, maple, pine, rose?","rose","A flower among trees",["oak","maple","pine"]],
+  ["Complete the pattern: Monday, Wednesday, Friday, ___","Sunday","Skip one day each time",["Saturday","Thursday","Tuesday"]],
+  ["If today is Tuesday, what day is it 10 days from now?","Friday","10 days = 1 week + 3 days",["Thursday","Saturday","Sunday"]]
+]},
+
+/* ---------- QUANTITATIVE ---------- */
+{id:'q-ser', section:'Quantitative', title:'Number Series', desc:'Find the pattern and the next number', cards:[
+  ["2, 4, 6, 8, ?","10","Add 2"],
+  ["3, 6, 12, 24, ?","48","Multiply by 2"],
+  ["1, 4, 9, 16, ?","25","Perfect squares"],
+  ["100, 90, 80, 70, ?","60","Subtract 10"],
+  ["2, 5, 8, 11, ?","14","Add 3"],
+  ["1, 1, 2, 3, 5, 8, ?","13","Add the two before (Fibonacci)"],
+  ["5, 10, 20, 40, ?","80","Multiply by 2"],
+  ["81, 27, 9, 3, ?","1","Divide by 3"],
+  ["1, 3, 6, 10, 15, ?","21","Add 2, then 3, 4, 5, 6"],
+  ["2, 6, 18, 54, ?","162","Multiply by 3"],
+  ["50, 45, 40, 35, ?","30","Subtract 5"],
+  ["1, 2, 4, 7, 11, ?","16","Add 1, 2, 3, 4, then 5"],
+  ["64, 32, 16, 8, ?","4","Divide by 2"],
+  ["7, 14, 21, 28, ?","35","Multiples of 7"],
+  ["2, 3, 5, 8, 12, ?","17","Add 1, 2, 3, 4, then 5"],
+  ["10, 7, 4, 1, ?","−2","Subtract 3"],
+  ["1, 10, 2, 20, 3, ?","30","Two patterns woven together: 1, 2, 3 and 10, 20, 30"]
+]},
+
+{id:'q-cmp', section:'Quantitative', title:'Compare Quantities', desc:'Is A greater, B greater, or are they equal?', cards:[
+  ["A = 3 × 4     B = 2 × 6","They are equal","12 and 12"],
+  ["A = ½ of 10     B = 25% of 24","B is greater","5 and 6"],
+  ["A = 7²     B = 6 × 8","A is greater","49 and 48"],
+  ["A = 0.5     B = ¼","A is greater","0.5 and 0.25"],
+  ["A = 15% of 200     B = ⅓ of 90","They are equal","30 and 30"],
+  ["A = 2³     B = 3²","B is greater","8 and 9"],
+  ["A = −5     B = −8","A is greater","−5 is to the right of −8 on a number line"],
+  ["A = √49     B = 2 × 4","B is greater","7 and 8"],
+  ["A = ¾     B = ⅘","B is greater","0.75 and 0.8"],
+  ["A = 10 − (−3)     B = 4 × 3","A is greater","13 and 12"],
+  ["A = 0.1 × 50     B = 50 ÷ 10","They are equal","5 and 5"],
+  ["A = ⅓     B = 0.33","A is greater","0.333… is a bit more than 0.33"],
+  ["A = perimeter of a square with side 5     B = area of a square with side 4","A is greater","20 and 16"],
+  ["A = 20% of 50     B = 50% of 18","A is greater","10 and 9"]
+]},
+
+/* ---------- MATH ---------- */
+{id:'m-frac', section:'Math', title:'Fractions, Decimals & Percents', desc:'Conversions, operations, and percent problems', cards:[
+  ["1/2 + 1/3","5/6","3/6 + 2/6"],
+  ["3/4 − 1/8","5/8","6/8 − 1/8"],
+  ["2/3 × 3/4","1/2","Multiply across: 6/12 = 1/2"],
+  ["3/4 ÷ 1/2","1 1/2","Flip and multiply: 3/4 × 2 = 6/4"],
+  ["Write 0.75 as a fraction","3/4","75/100 simplified"],
+  ["Write 3/8 as a decimal","0.375","3 ÷ 8"],
+  ["Write 1/5 as a percent","20%","1 ÷ 5 = 0.20"],
+  ["Write 3/5 as a percent","60%","3 ÷ 5 = 0.60"],
+  ["Write 0.4 as a fraction in simplest form","2/5","4/10 = 2/5"],
+  ["Simplify 18/24","3/4","Divide top and bottom by 6"],
+  ["Which is larger: 5/8 or 3/5?","5/8","0.625 versus 0.6",["3/5"]],
+  ["Which is greater: 0.7 or 0.65?","0.7","0.70 is more than 0.65",["0.65"]],
+  ["Change 2 1/4 to an improper fraction","9/4","(2 × 4 + 1) over 4"],
+  ["Change 7/4 to a mixed number","1 3/4","7 ÷ 4 = 1 remainder 3"],
+  ["Round 3.746 to the nearest hundredth","3.75"],
+  ["0.6 × 0.3","0.18","6 × 3 = 18, then place two decimal places"],
+  ["1/4 + 0.5","3/4","0.25 + 0.5 = 0.75"],
+  ["10% of 250","25","Move the decimal one place left"],
+  ["15% of 80","12","10% = 8 and 5% = 4"],
+  ["25% of 64","16","Same as ¼ of 64"],
+  ["A $50 item goes up 20%. New price?","$60","20% of 50 = 10"],
+  ["12 is what percent of 48?","25%","12 ÷ 48 = 0.25"],
+  ["A $40 shirt is 30% off. Sale price?","$28","30% of 40 = 12, so 40 − 12"],
+  ["A 15% tip on a $20 meal","$3","10% = $2 and 5% = $1"]
+]},
+
+{id:'m-num', section:'Math', title:'Number Sense & Order of Operations', desc:'Integers, exponents, primes, and PEMDAS', cards:[
+  ["3 + 4 × 2","11","Multiply before you add"],
+  ["(3 + 4) × 2","14","Parentheses first"],
+  ["10 − 2 × 3 + 1","5","10 − 6 + 1"],
+  ["2³","8","2 × 2 × 2"],
+  ["5²","25"],
+  ["10³","1,000"],
+  ["√81","9"],
+  ["√49 + √16","11","7 + 4"],
+  ["|−7|","7","Absolute value is distance from zero"],
+  ["−5 + 8","3"],
+  ["−3 × −4","12","Negative × negative = positive"],
+  ["7 − (−2)","9","Subtracting a negative means adding"],
+  ["−6 + (−4)","−10"],
+  ["−20 ÷ 4","−5"],
+  ["Write 4,500 in scientific notation","4.5 × 10³"],
+  ["GCF (greatest common factor) of 12 and 18","6"],
+  ["LCM (least common multiple) of 4 and 6","12"],
+  ["The first five prime numbers","2, 3, 5, 7, 11","A prime has exactly two factors: 1 and itself"],
+  ["Is 51 prime?","No","51 = 3 × 17",["Yes"]],
+  ["Is 0 even or odd?","Even","0 ÷ 2 = 0 with nothing left over",["Odd","Neither"]],
+  ["In 3,472, which place is the 7 in?","Tens","",["Ones","Hundreds","Thousands"]],
+  ["How many factors does 12 have?","6","1, 2, 3, 4, 6, 12"],
+  ["Estimate 49 × 21 by rounding","1,000","About 50 × 20"],
+  ["Which is smallest: −3, −1, 0, 2?","−3"]
+]},
+
+{id:'m-alg', section:'Math', title:'Algebra & Ratios', desc:'Equations, expressions, proportions', cards:[
+  ["Solve: 2x + 5 = 13","x = 4","Subtract 5, then divide by 2"],
+  ["Solve: 3x − 7 = 11","x = 6","Add 7, then divide by 3"],
+  ["Solve: x/4 = 5","x = 20","Multiply both sides by 4"],
+  ["Solve: x + 9 = 4","x = −5"],
+  ["Solve: x − 7 = 12","x = 19"],
+  ["Solve: 5x = 45","x = 9"],
+  ["Solve: 2(x + 3) = 14","x = 4","x + 3 = 7"],
+  ["Solve: 4x + 3 = 2x + 11","x = 4","2x = 8"],
+  ["Evaluate 3a + 2 when a = 5","17"],
+  ["Evaluate x² − 1 when x = 4","15"],
+  ["Simplify: 3x + 2x","5x","Combine like terms"],
+  ["Simplify: 5x − 2x + 4","3x + 4"],
+  ["Simplify: 3(x + 4)","3x + 12","Distribute the 3"],
+  ["Write as an expression: five less than a number n","n − 5","Not 5 − n"],
+  ["Write as an expression: twice the sum of x and 3","2(x + 3)"],
+  ["Twice a number, plus 3, equals 15. What is the number?","6","2n + 3 = 15"],
+  ["Is x = 3 a solution to 2x + 1 = 8?","No","2(3) + 1 = 7, not 8",["Yes"]],
+  ["Solve the proportion 2/5 = x/20","x = 8","Cross-multiply: 5x = 40"],
+  ["If 4 pens cost $6, how much do 10 pens cost?","$15","$1.50 each"],
+  ["Split 40 in the ratio 3 : 5. What are the two parts?","15 and 25","8 parts total; 40 ÷ 8 = 5"]
+]},
+
+{id:'m-data', section:'Math', title:'Data, Probability & Rates', desc:'Mean, median, mode, range, chance, speed', cards:[
+  ["Mean (average) of 4, 8, 10, 14","9","36 ÷ 4"],
+  ["Median of 3, 7, 9, 12, 20","9","The middle value"],
+  ["Median of 2, 4, 6, 10","5","Average the middle two: (4 + 6) ÷ 2"],
+  ["Mode of 2, 3, 3, 5, 7","3","The value that appears most"],
+  ["Range of 4, 9, 15, 22","18","22 − 4"],
+  ["The mean of five numbers is 12. What is their sum?","60","12 × 5"],
+  ["Probability of rolling a 3 on a fair die","1/6"],
+  ["Probability of rolling an even number on a fair die","1/2","2, 4, 6 → 3 out of 6"],
+  ["Probability of flipping heads on a fair coin","1/2"],
+  ["A bag has 3 red and 2 blue marbles. P(blue)?","2/5","2 blue out of 5 total"],
+  ["Distance if you travel 60 mph for 2.5 hours","150 miles","distance = rate × time"],
+  ["Average speed: 180 miles in 3 hours","60 mph","rate = distance ÷ time"]
+]},
+
+{id:'m-units', section:'Math', title:'Units & Conversions', desc:'Customary and metric units', cards:[
+  ["Inches in 1 foot","12"],["Feet in 1 yard","3"],["Feet in 1 mile","5,280"],
+  ["Quarts in 1 gallon","4"],["Pints in 1 quart","2"],["Ounces in 1 pound","16"],
+  ["Pounds in 1 ton","2,000"],["Grams in 1 kilogram","1,000"],["Centimeters in 1 meter","100"],
+  ["Milliliters in 1 liter","1,000"],["Millimeters in 1 centimeter","10"],["Seconds in 1 minute","60"]
+]},
+
+{id:'m-geo', section:'Math', title:'Geometry Formulas & Vocabulary', desc:'Area, perimeter, volume, angles, triangles', cards:[
+  ["Area of a rectangle","length × width"],
+  ["Perimeter of a rectangle","2(length + width)"],
+  ["Perimeter of a square","4 × side"],
+  ["Area of a triangle","½ × base × height"],
+  ["Area of a parallelogram","base × height"],
+  ["Area of a trapezoid","½ × (b₁ + b₂) × height"],
+  ["Area of a circle","πr²"],
+  ["Circumference of a circle","2πr (or πd)"],
+  ["Diameter and radius","diameter = 2 × radius"],
+  ["Volume of a rectangular prism","length × width × height"],
+  ["Volume of a cube","side³"],
+  ["Volume of a cylinder","πr²h"],
+  ["Pythagorean theorem (right triangles)","a² + b² = c²","c is the hypotenuse"],
+  ["Slope of a line","rise ÷ run"],
+  ["Angles in a triangle add up to…","180°"],
+  ["Angles in a quadrilateral add up to…","360°"],
+  ["Complementary angles","add up to 90°"],
+  ["Supplementary angles","add up to 180°"],
+  ["Acute angle","less than 90°"],
+  ["Right angle","exactly 90°"],
+  ["Obtuse angle","between 90° and 180°"],
+  ["Equilateral triangle","all 3 sides equal"],
+  ["Isosceles triangle","at least 2 equal sides"],
+  ["Scalene triangle","no equal sides"]
+]},
+
+{id:'m-geo2', section:'Math', title:'Geometry Problems', desc:'Use the formulas on real numbers', cards:[
+  ["Right triangle with legs 3 and 4. How long is the hypotenuse?","5","3² + 4² = 25"],
+  ["Area of a rectangle 8 by 5","40"],
+  ["Perimeter of a rectangle 8 by 5","26","2(8 + 5)"],
+  ["Area of a triangle with base 10 and height 6","30","½ × 10 × 6"],
+  ["Area of a circle with radius 3","9π","π × 3²"],
+  ["Circumference of a circle with radius 5","10π","2 × π × 5"],
+  ["Volume of a cube with side 3","27","3 × 3 × 3"],
+  ["The complement of a 35° angle","55°","90 − 35"],
+  ["The supplement of a 110° angle","70°","180 − 110"],
+  ["Two angles of a triangle are 50° and 60°. The third?","70°","180 − 110"],
+  ["Each angle of an equilateral triangle","60°","180 ÷ 3"],
+  ["Number of sides on a hexagon","6"],["Number of sides on an octagon","8"],["Number of sides on a pentagon","5"]
+]},
+
+/* ---------- READING ---------- */
+{id:'r-lit', section:'Reading', title:'Literary Terms', desc:'Vocabulary for stories and poems', cards:[
+  ["Theme","The central message or lesson of a story"],
+  ["Plot","The sequence of events in a story"],
+  ["Setting","The time and place of a story"],
+  ["Protagonist","The main character"],
+  ["Antagonist","The character or force opposing the main character"],
+  ["Conflict","The struggle between opposing forces"],
+  ["Climax","The turning point or most intense moment"],
+  ["Resolution","How the conflict is worked out at the end"],
+  ["Flashback","A scene that jumps back to an earlier time"],
+  ["Foreshadowing","Hints about what will happen later"],
+  ["Inference","A conclusion drawn from clues plus what you already know"],
+  ["Context clues","Hints in nearby words that reveal a word's meaning"],
+  ["Tone","The author's attitude toward the subject"],
+  ["Mood","The feeling a passage creates in the reader"],
+  ["Point of view","The perspective a story is told from"],
+  ["First-person narrator","A character telling the story with 'I'"],
+  ["Third-person narrator","An outside voice using he, she, and they"],
+  ["Simile","A comparison using 'like' or 'as'"],
+  ["Metaphor","A direct comparison without 'like' or 'as'"],
+  ["Personification","Giving human traits to non-human things"],
+  ["Hyperbole","Extreme exaggeration for effect"],
+  ["Alliteration","Repeated beginning consonant sounds"],
+  ["Onomatopoeia","A word that imitates a sound, like 'buzz'"],
+  ["Idiom","A phrase whose meaning is not literal, like 'break a leg'"],
+  ["Irony","When the outcome is the opposite of what is expected"],
+  ["Symbol","An object or image that stands for a bigger idea"],
+  ["Imagery","Descriptive language that appeals to the senses"],
+  ["Allusion","A reference to a well-known person, event, or work"],
+  ["Connotation","The feelings a word suggests beyond its definition"],
+  ["Denotation","A word's literal dictionary meaning"]
+]},
+
+{id:'r-skill', section:'Reading', title:'Reading Skills & Strategies', desc:'How to attack passages and questions', cards:[
+  ["Main idea versus details","The main idea is what the passage is mostly about; details support it"],
+  ["An inference question asks for…","An answer not stated outright but supported by clues in the text"],
+  ["A good title for a passage…","Captures the main idea, not just one detail"],
+  ["Author's purpose: PIE","Persuade, Inform, Entertain"],
+  ["'However,' 'but,' and 'although' signal…","A contrast"],
+  ["'Therefore,' 'as a result,' and 'because' signal…","Cause and effect"],
+  ["'First,' 'next,' and 'finally' signal…","Sequence (order of events)"],
+  ["'For example' and 'such as' signal…","An example that supports a point"],
+  ["What to do with an unknown word","Use context clues: nearby words, examples, contrasts"],
+  ["Fact versus opinion","A fact can be proven; an opinion is a belief or judgment"],
+  ["Summary versus paraphrase","A summary is a short version of the main points; a paraphrase restates a passage in your own words"],
+  ["Skimming versus scanning","Skimming is a quick read for the gist; scanning is hunting for a specific detail"],
+  ["Compare versus contrast","Compare is how things are alike; contrast is how they differ"],
+  ["A question says EXCEPT or NOT…","Find the one choice that is false or does not fit"],
+  ["A poem's 'speaker'","The voice telling the poem (not always the poet)"],
+  ["Tough multiple-choice question","Cross out clearly wrong answers, then pick the best of what is left"]
+]},
+
+{id:'r-vocab', section:'Reading', title:'Prefixes, Suffixes & Roots', desc:'Decode unfamiliar words', cards:[
+  ["Prefix: un-","not"],["Prefix: re-","again"],["Prefix: pre-","before"],["Prefix: mis-","wrongly"],
+  ["Prefix: dis-","apart or opposite"],["Prefix: sub-","under"],["Prefix: inter-","between"],
+  ["Prefix: trans-","across"],["Prefix: anti-","against"],["Prefix: semi-","half"],
+  ["Prefix: bi-","two"],["Prefix: tri-","three"],
+  ["Suffix: -less","without"],["Suffix: -ful","full of"],["Suffix: -able","can be done"],["Suffix: -ology","study of"],
+  ["Root: bio","life"],["Root: geo","earth"],["Root: graph","write"],["Root: aud","hear"],
+  ["Root: port","carry"],["Root: spec","see"],["Root: tele","far"],["Root: dict","say"],
+  ["Root: rupt","break"],["Root: aqua","water"],["Root: chron","time"],["Root: phon","sound"],["Root: therm","heat"]
+]},
+
+/* ---------- LANGUAGE ---------- */
+{id:'l-use', section:'Language', title:'Grammar & Usage', desc:'Pick the correct word or form', cards:[
+  ["The dog wagged ___ tail. (its / it's)","its","'It's' only ever means 'it is'",["it's"]],
+  ["___ going to the game tonight. (Their / There / They're)","They're","They're = they are",["Their","There"]],
+  ["___ going to love this book. (Your / You're)","You're","You're = you are",["Your"]],
+  ["The rain will ___ our plans. (affect / effect)","affect","Affect is usually the verb",["effect"]],
+  ["Her speech had a big ___ on the crowd. (affect / effect)","effect","Effect is usually the noun (a result)",["affect"]],
+  ["___ did you invite? (Who / Whom)","Whom","You invited him/her → whom",["Who"]],
+  ["___ coat is this? (Who's / Whose)","Whose","Who's = who is",["Who's"]],
+  ["The team of players ___ ready. (is / are)","is","The subject is 'team' (one group)",["are"]],
+  ["Neither of the boys ___ finished. (has / have)","has","'Neither' is singular",["have"]],
+  ["Each of the students ___ a book. (has / have)","has","'Each' is singular",["have"]],
+  ["The books on the shelf ___ dusty. (is / are)","are","The subject is 'books'",["is"]],
+  ["Maria and ___ went to the store. (I / me)","I","Drop 'Maria and': 'I went' sounds right",["me"]],
+  ["The teacher gave the prize to Tom and ___. (I / me)","me","Drop 'Tom and': 'gave the prize to me'",["I"]],
+  ["Between you and ___, it's a secret. (I / me)","me","Pronoun after a preposition",["I"]],
+  ["She sings very ___. (good / well)","well","'Well' is the adverb that modifies sings",["good"]],
+  ["There are ___ cars on the road today. (fewer / less)","fewer","Fewer = things you can count",["less"]],
+  ["I have ___ time than you do. (fewer / less)","less","Less = amounts you can't count",["fewer"]],
+  ["She is taller ___ me. (than / then)","than","'Than' compares; 'then' is about time",["then"]],
+  ["Yesterday we ___ to the park. (go / went / gone)","went","Simple past",["go","gone"]],
+  ["She has ___ her homework. (did / done)","done","'Has' needs the past participle",["did"]],
+  ["I like swimming, running, and ___. (to bike / biking)","biking","Keep a list parallel",["to bike"]],
+  ["This is the ___ pizza I've ever had. (better / best)","best","Best compares three or more",["better"]],
+  ["Tom is ___ than Sam. (taller / tallest)","taller","Taller compares two",["tallest"]],
+  ["I don't have ___ money. (any / no)","any","Avoid a double negative",["no"]],
+  ["I want to go, ___. (to / too / two)","too","Too = also",["to","two"]],
+  ["The ___ of the school spoke at assembly. (principal / principle)","principal","The principal is a PAL",["principle"]],
+  ["Everyone ___ Dan came. (accept / except)","except","Except = other than",["accept"]],
+  ["Don't ___ your keys. (lose / loose)","lose","Loose means not tight",["loose"]]
+]},
+
+{id:'l-mech', section:'Language', title:'Punctuation & Capitalization', desc:'Commas, apostrophes, quotes, and caps', cards:[
+  ["I told ___ the news. (mom / Mom)","Mom","Used as a name, so capitalize",["mom"]],
+  ["My ___ is nice. (mom / Mom)","mom","After 'my' it is a common noun",["Mom"]],
+  ["Are seasons like summer and winter capitalized?","No","Days and months are; seasons aren't",["Yes"]],
+  ["We drove ___ on the highway. (north / North)","north","Directions aren't capitalized (regions like 'the South' are)",["North"]],
+  ["Where does the comma go in a compound sentence?","Before the conjunction (…, and …)","I studied, and I passed"],
+  ["What does a semicolon join?","Two closely related independent clauses"],
+  ["A colon after a complete sentence introduces…","A list or an explanation"],
+  ["A comma separates items in…","A series of three or more"],
+  ["'After the game we went home.' Does it need a comma?","Yes, after the introductory phrase","After the game, we went home.",["No"]],
+  ["Fix: Come here Sam.","Come here, Sam.","Commas set off a name used in direct address",["Come, here Sam.","Come here Sam,"]],
+  ["Plural possessive: toys belonging to several children","children's","",["childrens'","childrens"]],
+  ["Plural possessive: books owned by several students","students'","Plural ending in s: add only the apostrophe",["student's","students's"]],
+  ["Contraction of 'do not'","don't","The apostrophe replaces the 'o'",["do'nt","dont'"]],
+  ["Quotation marks: where do periods and commas go?","Inside the closing quotation mark","",["Outside the closing quotation mark"]],
+  ["Titles of poems, songs, and short stories take…","Quotation marks","",["Underlining","Parentheses"]],
+  ["Titles of books and movies are…","Italicized (or underlined)","",["Put in quotation marks","Left plain"]],
+  ["Capitalize the first word of…","Every sentence and every direct quotation"]
+]},
+
+{id:'l-parts', section:'Language', title:'Parts of Speech & Sentences', desc:'Names and jobs of words and sentence types', cards:[
+  ["Noun","Names a person, place, thing, or idea"],
+  ["Pronoun","Takes the place of a noun"],
+  ["Verb","Shows action or a state of being"],
+  ["Adjective","Describes a noun"],
+  ["Adverb","Describes a verb, adjective, or another adverb"],
+  ["Preposition","Shows a relationship, like in, on, or under"],
+  ["Conjunction","Joins words or clauses, like and, but, or"],
+  ["Interjection","Expresses strong feeling, like 'Wow!'"],
+  ["Subject","Who or what the sentence is about"],
+  ["Predicate","The part that tells what the subject does or is"],
+  ["Direct object","Receives the action of the verb"],
+  ["Simple sentence","One independent clause"],
+  ["Compound sentence","Two independent clauses joined with a conjunction or semicolon"],
+  ["Complex sentence","An independent clause plus a dependent clause"],
+  ["Sentence fragment","A group of words missing a subject, a verb, or a complete thought"],
+  ["Run-on sentence","Two sentences jammed together without proper punctuation or a conjunction"]
+]},
+
+{id:'l-spell', section:'Language', title:'Commonly Misspelled Words', desc:'Pick the correct spelling', cards:[
+  ["Spell it: seperate / separate","separate","There's 'a rat' in sep-a-rate",["seperate"]],
+  ["Spell it: definately / definitely","definitely","",["definately"]],
+  ["Spell it: recieve / receive","receive","I before E, except after C",["recieve"]],
+  ["Spell it: necessary / neccessary","necessary","One collar, two sleeves",["neccessary"]],
+  ["Spell it: occassion / occasion","occasion","",["occassion"]],
+  ["Spell it: embarass / embarrass","embarrass","Two r's and two s's",["embarass"]],
+  ["Spell it: enviroment / environment","environment","Don't forget the 'n'",["enviroment"]],
+  ["Spell it: accomodate / accommodate","accommodate","Two c's and two m's",["accomodate"]],
+  ["Spell it: goverment / government","government","Don't forget the 'n'",["goverment"]],
+  ["Spell it: library / libary","library","",["libary"]],
+  ["Spell it: restaurant / resturant","restaurant","",["resturant"]],
+  ["Spell it: Febuary / February","February","",["Febuary"]],
+  ["Spell it: argument / arguement","argument","Drop the 'e' from argue",["arguement"]],
+  ["Spell it: calender / calendar","calendar","",["calender"]],
+  ["Spell it: weird / wierd","weird","An exception to I before E",["wierd"]],
+  ["Spell it: begining / beginning","beginning","Double the n",["begining"]],
+  ["Spell it: freind / friend","friend","A friend is there 'til the end",["freind"]],
+  ["Spell it: beleive / believe","believe","Don't believe a lie",["beleive"]],
+  ["Spell it: tommorow / tomorrow","tomorrow","One m, two r's",["tommorow"]],
+  ["Spell it: grammer / grammar","grammar","",["grammer"]],
+  ["Spell it: priviledge / privilege","privilege","",["priviledge"]],
+  ["Spell it: dissapoint / disappoint","disappoint","One s, two p's",["dissapoint"]],
+  ["Spell it: comittee / committee","committee","Double m, double t, double e",["comittee"]]
+]}
+
+];
+
+/* ================= BUILD LOOKUPS ================= */
+const ALL = [];
+const DECKMAP = {};
+DECKS.forEach(d => {
+  d.cards = d.cards.map((c, i) => ({
+    id: d.id + ':' + i, deck: d.id,
+    q: c[0], a: c[1], note: c[2] || '', wrong: c[3] || null
+  }));
+  DECKMAP[d.id] = d;
+  d.cards.forEach(c => ALL.push(c));
+});
+const SECTION_INFO = {
+  Verbal: 'Word relationships and reasoning',
+  Quantitative: 'Number patterns and comparing quantities',
+  Math: 'Arithmetic, algebra, geometry, and data',
+  Reading: 'Comprehension, literary terms, and vocabulary',
+  Language: 'Grammar, usage, punctuation, and spelling'
+};
+
+/* ================= STORAGE ================= */
+const KEY = 'hsptStudyProgress.v1';
+const KEY_OPTS = 'hsptStudyOptions.v1';
+function load(k, fallback){ try { const v = JSON.parse(localStorage.getItem(k)); return v || fallback; } catch(e){ return fallback; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+let prog = load(KEY, {});
+let opts = Object.assign({shuffle:true, hideKnown:false}, load(KEY_OPTS, {}));
+function mark(id, v){ prog[id] = v; save(KEY, prog); }
+
+/* ================= HELPERS ================= */
+const app = document.getElementById('app');
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function counts(cards){ let k=0,l=0; cards.forEach(c => { if (prog[c.id]==='known') k++; else if (prog[c.id]==='learning') l++; }); return {k, l, n:cards.length}; }
+function isNum(s){ return /^[−\-$]?\d/.test(s); }
+function uniq(a){ return Array.from(new Set(a)); }
+function buildOpts(card){
+  let choices;
+  if (card.wrong && card.wrong.length) {
+    choices = [card.a].concat(card.wrong);
+  } else {
+    const pool = DECKMAP[card.deck].cards;
+    const num = isNum(card.a);
+    let c = uniq(pool.filter(x => x.a !== card.a && isNum(x.a) === num).map(x => x.a));
+    if (c.length < 3) c = uniq(pool.filter(x => x.a !== card.a).map(x => x.a));
+    choices = [card.a].concat(shuffle(c).slice(0,3));
+  }
+  return shuffle(choices);
+}
+
+/* ================= STATE & ROUTER ================= */
+let st = {view:'home'};
+function go(view, extra){ st = Object.assign({view}, extra || {}); render(); window.scrollTo(0,0); }
+function render(){
+  ({home:vHome, study:vStudy, studyDone:vStudyDone, quiz:vQuiz, results:vResults})[st.view]();
+}
+
+/* ================= HOME ================= */
+function vHome(){
+  const tot = counts(ALL);
+  const sections = uniq(DECKS.map(d => d.section));
+  let h = '<h1>HSPT Study Cards</h1><p class="sub">Flashcards and quizzes for the Bishop Fenwick placement test</p>';
+  h += '<div class="stats">' +
+    '<div class="stat"><b>' + tot.n + '</b><span>cards</span></div>' +
+    '<div class="stat"><b>' + tot.k + '</b><span>got it</span></div>' +
+    '<div class="stat"><b>' + tot.l + '</b><span>still learning</span></div></div>';
+  h += '<div class="row">';
+  h += '<button class="btn primary" data-act="mixed">Mixed quiz (10 questions)</button>';
+  h += '<button class="btn" data-act="review"' + (tot.l ? '' : ' disabled') + '>Review ' + tot.l + ' to learn</button>';
+  h += '</div>';
+  h += '<div class="settings"><label><input type="checkbox" id="optShuffle"' + (opts.shuffle?' checked':'') + '> Shuffle cards</label>' +
+       '<label><input type="checkbox" id="optHide"' + (opts.hideKnown?' checked':'') + '> Hide cards I know</label></div>';
+  sections.forEach(sec => {
+    h += '<h2>' + esc(sec) + ' · ' + esc(SECTION_INFO[sec]) + '</h2>';
+    DECKS.filter(d => d.section === sec).forEach(d => {
+      const c = counts(d.cards);
+      h += '<div class="tile"><h3>' + esc(d.title) + '</h3><p>' + esc(d.desc) + '</p>' +
+        '<div class="meter" title="' + c.k + ' known, ' + c.l + ' still learning"><i class="k" style="width:' + (c.k/c.n*100) + '%"></i><i class="l" style="width:' + (c.l/c.n*100) + '%"></i></div>' +
+        '<div class="row" style="margin:0"><button class="btn primary small" data-act="study" data-id="' + d.id + '">Flashcards</button>' +
+        '<button class="btn small" data-act="quiz" data-id="' + d.id + '">Quiz</button></div>' +
+        '<div class="count" style="margin-top:8px">' + c.n + ' cards · ' + c.k + ' got it</div></div>';
+    });
+  });
+  h += '<details><summary>About the test</summary><ul>' +
+    '<li>The HSPT has five sections: Verbal, Quantitative, Reading, Mathematics, and Language. It is all multiple choice.</li>' +
+    '<li>Published guides list roughly 60 / 52 / 62 / 64 / 60 questions across those sections (about 298 total). Confirm timing and format with the school.</li>' +
+    '<li>Fenwick uses the score for admission and course placement. Check the school\'s admissions page for dates, registration, and what to bring.</li>' +
+    '<li>Tip: unanswered questions earn no points, so answer every one.</li></ul></details>';
+  h += '<p class="center"><button class="link" data-act="reset">Reset my progress</button></p>';
+  h += '<p class="fine">Unofficial practice cards written for study. Not affiliated with Bishop Fenwick High School or Scholastic Testing Service. Progress is saved on this device only.</p>';
+  app.innerHTML = h;
+}
+
+/* ================= STUDY ================= */
+function startStudy(cards, title){
+  let q = cards.slice();
+  if (opts.hideKnown) {
+    const unknown = q.filter(c => prog[c.id] !== 'known');
+    if (unknown.length) q = unknown;
+  }
+  if (opts.shuffle) q = shuffle(q);
+  go('study', {title, queue:q, i:0, flipped:false, marks:{}});
+}
+function vStudy(){
+  const c = st.queue[st.i], n = st.queue.length;
+  let h = '<div class="bar"><button class="link" data-act="home">‹ Home</button><span class="t">' + esc(st.title) + '</span><span class="n">' + (st.i+1) + ' / ' + n + '</span></div>';
+  h += '<div class="pbar"><i style="width:' + (st.i/n*100) + '%"></i></div>';
+  h += '<div class="card' + (st.flipped?' flip':'') + '" id="card" role="button" tabindex="0" aria-label="Flashcard. Press to flip.">' +
+    '<div class="inner"><div class="face front"><span class="tag">Question</span><div class="txt">' + esc(c.q) + '</div></div>' +
+    '<div class="face back"><span class="tag">Answer</span><div class="txt">' + esc(c.a) + '</div>' + (c.note ? '<div class="note">' + esc(c.note) + '</div>' : '') + '</div></div></div>';
+  h += '<p class="hint">Tap the card to flip · ← → keys to move</p>';
+  h += '<div class="row"><button class="btn bad" data-act="learn">Still learning</button><button class="btn good" data-act="know">Got it</button></div>';
+  h += '<div class="row"><button class="btn small" data-act="prev"' + (st.i===0?' disabled':'') + '>‹ Previous</button><button class="btn small" data-act="skip">Skip ›</button></div>';
+  app.innerHTML = h;
+}
+function flip(){
+  const el = document.getElementById('card'); if (!el) return;
+  st.flipped = !st.flipped; el.classList.toggle('flip', st.flipped);
+}
+function advance(){
+  if (st.i >= st.queue.length - 1) { go('studyDone', {title:st.title, queue:st.queue, marks:st.marks}); return; }
+  st.i++; st.flipped = false; render();
+}
+function vStudyDone(){
+  const missed = st.queue.filter(c => st.marks[c.id] === 'learning');
+  const got = st.queue.filter(c => st.marks[c.id] === 'known').length;
+  let h = '<div class="bar"><button class="link" data-act="home">‹ Home</button><span class="t">' + esc(st.title) + '</span><span class="n"></span></div>';
+  h += '<div class="qbox center"><div class="score">' + got + ' / ' + st.queue.length + '</div><p>cards marked "Got it" this round</p>';
+  h += missed.length ? '<p>' + missed.length + ' still to learn.</p>' : '<p>Nice work! Nothing left to review.</p>';
+  h += '</div><div class="row">';
+  if (missed.length) h += '<button class="btn primary" data-act="restudy">Study the ' + missed.length + ' I missed</button>';
+  h += '<button class="btn" data-act="home">Home</button></div>';
+  app.innerHTML = h;
+  st.missed = missed;
+}
+
+/* ================= QUIZ ================= */
+function startQuiz(cards, title){
+  const pick = shuffle(cards).slice(0, 10);
+  go('quiz', {title, qs: pick.map(c => ({card:c, opts:buildOpts(c), pick:null})), i:0});
+}
+function vQuiz(){
+  const q = st.qs[st.i], n = st.qs.length, c = q.card, done = q.pick !== null;
+  let h = '<div class="bar"><button class="link" data-act="home">‹ Quit</button><span class="t">' + esc(st.title) + '</span><span class="n">' + (st.i+1) + ' / ' + n + '</span></div>';
+  h += '<div class="pbar"><i style="width:' + (st.i/n*100) + '%"></i></div>';
+  h += '<div class="qbox"><span class="qtag">' + esc(DECKMAP[c.deck].title) + '</span><div class="txt">' + esc(c.q) + '</div></div>';
+  h += '<div class="opts">';
+  q.opts.forEach((o, k) => {
+    let cls = 'opt';
+    if (done) { if (o === c.a) cls += ' right'; else if (k === q.pick) cls += ' wrong'; }
+    h += '<button class="' + cls + '" data-act="pick" data-k="' + k + '"' + (done?' disabled':'') + '>' + esc(o) + '</button>';
+  });
+  h += '</div>';
+  if (done) {
+    const ok = q.opts[q.pick] === c.a;
+    h += '<div class="feedback ' + (ok?'ok':'no') + '"><b>' + (ok ? 'Correct!' : 'Not quite.') + '</b>' + (ok ? '' : ' The answer is ' + esc(c.a) + '.') + (c.note ? ' ' + esc(c.note) + '.' : '') + '</div>';
+    h += '<button class="btn primary" style="width:100%" data-act="next">' + (st.i === n-1 ? 'See results' : 'Next question ›') + '</button>';
+  }
+  app.innerHTML = h;
+}
+function vResults(){
+  const right = st.qs.filter(q => q.opts[q.pick] === q.card.a).length;
+  const wrong = st.qs.filter(q => q.opts[q.pick] !== q.card.a);
+  let h = '<div class="bar"><button class="link" data-act="home">‹ Home</button><span class="t">' + esc(st.title) + '</span><span class="n"></span></div>';
+  h += '<div class="qbox center"><div class="score">' + right + ' / ' + st.qs.length + '</div><p>' +
+    (right === st.qs.length ? 'Perfect score!' : right >= st.qs.length*0.8 ? 'Great job!' : 'Good practice. Review the misses below.') + '</p></div>';
+  if (wrong.length) {
+    h += '<h2>To review</h2>';
+    wrong.forEach(q => { h += '<div class="miss">' + esc(q.card.q) + '<br><b>' + esc(q.card.a) + '</b></div>'; });
+  }
+  h += '<div class="row"><button class="btn primary" data-act="again">Quiz again</button>';
+  if (wrong.length) h += '<button class="btn" data-act="studymiss">Study misses</button>';
+  h += '</div><div class="row"><button class="btn" data-act="home">Home</button></div>';
+  app.innerHTML = h;
+  st.wrong = wrong.map(q => q.card);
+}
+
+/* ================= EVENTS ================= */
+app.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  const card = e.target.closest('#card');
+  if (!t && card) { flip(); return; }
+  if (!t) return;
+  const a = t.dataset.act, id = t.dataset.id;
+  switch (a) {
+    case 'home': go('home'); break;
+    case 'study': startStudy(DECKMAP[id].cards, DECKMAP[id].title); break;
+    case 'quiz': startQuiz(DECKMAP[id].cards, DECKMAP[id].title + ' quiz'); break;
+    case 'mixed': startQuiz(ALL, 'Mixed quiz'); break;
+    case 'review': startStudy(ALL.filter(c => prog[c.id]==='learning'), 'Still learning'); break;
+    case 'reset': if (confirm('Clear all saved progress on this device?')) { prog = {}; save(KEY, prog); render(); } break;
+    case 'know': mark(st.queue[st.i].id, 'known'); st.marks[st.queue[st.i].id] = 'known'; advance(); break;
+    case 'learn': mark(st.queue[st.i].id, 'learning'); st.marks[st.queue[st.i].id] = 'learning'; advance(); break;
+    case 'skip': advance(); break;
+    case 'prev': if (st.i > 0) { st.i--; st.flipped = false; render(); } break;
+    case 'restudy': startStudy(st.missed, 'Missed cards'); break;
+    case 'pick': {
+      const q = st.qs[st.i]; if (q.pick !== null) break;
+      q.pick = Number(t.dataset.k);
+      mark(q.card.id, q.opts[q.pick] === q.card.a ? 'known' : 'learning');
+      render(); break;
+    }
+    case 'next':
+      if (st.i >= st.qs.length - 1) { const keep = st.qs, title = st.title; go('results', {qs:keep, title}); }
+      else { st.i++; render(); }
+      break;
+    case 'again': {
+      const pool = st.qs.map(q => q.card);
+      const title = st.title;
+      startQuiz(title === 'Mixed quiz' ? ALL : DECKMAP[pool[0].deck].cards, title);
+      break;
+    }
+    case 'studymiss': startStudy(st.wrong, 'Missed in quiz'); break;
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'optShuffle') { opts.shuffle = e.target.checked; save(KEY_OPTS, opts); }
+  if (e.target.id === 'optHide') { opts.hideKnown = e.target.checked; save(KEY_OPTS, opts); }
+});
+document.addEventListener('keydown', e => {
+  if (st.view !== 'study') return;
+  if (e.key === 'ArrowRight') { advance(); }
+  else if (e.key === 'ArrowLeft') { if (st.i > 0) { st.i--; st.flipped = false; render(); } }
+  else if ((e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); flip(); }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
